@@ -1,0 +1,41 @@
+[
+  {
+    "id": "dev-1",
+    "name": "СтройИнвест",
+    "description": "Крупный застройщик с 15-летним опытом работы. Специализируется на строительстве жилых комплексов комфорт-класса.",
+    "logo": "/api/placeholder/200/200",
+    "website": "https://stroyinvest.example.com",
+    "phone": "+7 (495) 123-45-67",
+    "email": "info@stroyinvest.example.com",
+    "foundedYear": 2008,
+    "completedProjects": 25,
+    "projectsInProgress": 5,
+    "rating": 4.5
+  },
+  {
+    "id": "dev-2",
+    "name": "ПаркДевелопмент",
+    "description": "Премиальный застройщик, создающий уникальные проекты в парковых зонах города. Лауреат множества архитектурных премий.",
+    "logo": "/api/placeholder/200/200",
+    "website": "https://parkdev.example.com",
+    "phone": "+7 (495) 234-56-78",
+    "email": "contact@parkdev.example.com",
+    "foundedYear": 2012,
+    "completedProjects": 12,
+    "projectsInProgress": 3,
+    "rating": 4.8
+  },
+  {
+    "id": "dev-3",
+    "name": "Элит Строй",
+    "description": "Эксклюзивный застройщик элитной недвижимости. Каждый проект - это произведение архитектурного искусства.",
+    "logo": "/api/placeholder/200/200",
+    "website": "https://elitestroy.example.com",
+    "phone": "+7 (495) 345-67-89",
+    "email": "luxury@elitestroy.example.com",
+    "foundedYear": 2005,
+    "completedProjects": 8,
+    "projectsInProgress": 2,
+    "rating": 5.0
+  }
+]

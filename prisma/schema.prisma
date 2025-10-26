@@ -1,0 +1,165 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Developer {
+  id          String    @id @default(cuid())
+  name        String
+  logo        String?
+  description String?
+  website     String?
+  phone       String?
+  email       String?
+  rating      Float?
+  foundedYear Int?
+  
+  projects    Project[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([name])
+}
+
+model Project {
+  id                String    @id @default(cuid())
+  developerId       String
+  name              String
+  slug              String    @unique
+  address           String
+  description       String?
+  shortDescription  String?
+  
+  // Координаты
+  latitude          Float
+  longitude         Float
+  
+  // Характеристики
+  projectClass      String?   // Эконом, Комфорт, Бизнес, Премиум
+  totalApartments   Int?
+  availableApartments Int?
+  minPrice          Float?
+  maxPrice          Float?
+  minArea           Float?
+  maxArea           Float?
+  
+  // Сроки
+  constructionStart DateTime?
+  constructionEnd   DateTime?
+  isCompleted       Boolean   @default(false)
+  
+  // Медиа
+  mainImage         String?
+  images            String[]  @default([])
+  
+  // Дополнительно
+  infrastructure    String[]  @default([])
+  transportInfo     String?
+  parkingSpaces     Int?
+  
+  developer         Developer @relation(fields: [developerId], references: [id])
+  buildings         Building[]
+  
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  @@index([developerId])
+  @@index([slug])
+  @@index([latitude, longitude])
+  @@index([minPrice, maxPrice])
+  @@index([isCompleted])
+}
+
+model Building {
+  id              String    @id @default(cuid())
+  projectId       String
+  name            String
+  totalFloors     Int
+  totalApartments Int?
+  constructionEnd DateTime?
+  isCompleted     Boolean   @default(false)
+  
+  project         Project   @relation(fields: [projectId], references: [id])
+  listings        Listing[]
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([projectId])
+}
+
+model Listing {
+  id            String    @id @default(cuid())
+  buildingId    String
+  
+  // Основные характеристики
+  roomCount     Int       // Количество комнат (0 для студий)
+  floor         Int
+  area          Float     // Общая площадь
+  livingArea    Float?    // Жилая площадь
+  kitchenArea   Float?    // Площадь кухни
+  
+  // Цена
+  price         Float
+  pricePerMeter Float?
+  
+  // Планировка
+  layout        String?   // Тип планировки
+  windowView    String?   // Вид из окон
+  balcony       Boolean   @default(false)
+  
+  // Статус
+  status        String    @default("available") // available, reserved, sold
+  
+  // Медиа
+  planImage     String?
+  images        String[]  @default([])
+  
+  building      Building  @relation(fields: [buildingId], references: [id])
+  leads         Lead[]
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@index([buildingId])
+  @@index([roomCount])
+  @@index([price])
+  @@index([area])
+  @@index([floor])
+  @@index([status])
+}
+
+model Lead {
+  id          String    @id @default(cuid())
+  listingId   String?
+  
+  // Контактная информация
+  name        String
+  phone       String
+  email       String?
+  
+  // Дополнительная информация
+  message     String?
+  source      String?   // Источник заявки
+  utm         Json?     // UTM-метки
+  
+  // Статус
+  status      String    @default("new") // new, processing, completed, cancelled
+  
+  listing     Listing?  @relation(fields: [listingId], references: [id])
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([listingId])
+  @@index([status])
+  @@index([createdAt])
+}
